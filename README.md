@@ -12,9 +12,8 @@
 <a href="https://github.com/muhammad-fiaz/argparse-c/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/argparse-c/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/argparse-c/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/argparse-c?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/github.com/muhammad-fiaz/argparse-c/"><img src="https://hits.sh/github.com/muhammad-fiaz/argparse-c.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>A modern, production-quality C/C++ argument parsing library (C99 and later).</em></p>
 
@@ -105,8 +104,8 @@
 ```cmake
 include(FetchContent)
 FetchContent_Declare(argparse-c
-    GIT_REPOSITORY https://github.com/muhammad-fiaz/argparse-c.git
-    GIT_TAG v0.1.0)
+ GIT_REPOSITORY https://github.com/muhammad-fiaz/argparse-c.git
+ GIT_TAG v0.1.0)
 FetchContent_MakeAvailable(argparse-c)
 target_link_libraries(your_target PRIVATE argparse-c::static)
 ```
@@ -127,9 +126,9 @@ target_link_libraries(your_target PRIVATE argparse-c::static)
 ```lua
 add_requires("argparse-c")
 target("myapp")
-    set_kind("binary")
-    add_files("src/main.c")
-    add_packages("argparse-c")
+ set_kind("binary")
+ add_files("src/main.c")
+ add_packages("argparse-c")
 ```
 
 ### Method 4: Conan
@@ -166,35 +165,35 @@ cmake --install build
 #include <stdio.h>
 
 int main(int argc, const char **argv) {
-    struct argparse *parser = argparse_new("myapp", "A modern argument parser for C");
+ struct argparse *parser = argparse_new("myapp", "A modern argument parser for C");
 
-    argparse_add_option(parser, 'v', "verbose", ARGPARSE_NARGS_0,
-                        ARGPARSE_TYPE_NONE, "Enable verbose output", "verbose");
-    argparse_add_option(parser, 'o', "output", ARGPARSE_NARGS_1,
-                        ARGPARSE_TYPE_STRING, "Output file", "output");
-    argparse_add_positional(parser, ARGPARSE_NARGS_1, ARGPARSE_TYPE_STRING,
-                            "Input file", "input");
+ argparse_add_option(parser, 'v', "verbose", ARGPARSE_NARGS_0,
+ ARGPARSE_TYPE_NONE, "Enable verbose output", "verbose");
+ argparse_add_option(parser, 'o', "output", ARGPARSE_NARGS_1,
+ ARGPARSE_TYPE_STRING, "Output file", "output");
+ argparse_add_positional(parser, ARGPARSE_NARGS_1, ARGPARSE_TYPE_STRING,
+ "Input file", "input");
 
-    struct argparse_result *result = argparse_parse(parser, argc, argv);
+ struct argparse_result *result = argparse_parse(parser, argc, argv);
 
-    if (argparse_result_error_code(result) != ARGPARSE_OK) {
-        fprintf(stderr, "Error: %s\n", argparse_result_error(result));
-        argparse_result_free(result);
-        argparse_free(parser);
-        return 1;
-    }
+ if (argparse_result_error_code(result) != ARGPARSE_OK) {
+ fprintf(stderr, "Error: %s\n", argparse_result_error(result));
+ argparse_result_free(result);
+ argparse_free(parser);
+ return 1;
+ }
 
-    const char *input = argparse_get_string(result, "input");
-    const char *output = argparse_get_string(result, "output");
-    int verbose = argparse_get_bool(result, "verbose");
+ const char *input = argparse_get_string(result, "input");
+ const char *output = argparse_get_string(result, "output");
+ int verbose = argparse_get_bool(result, "verbose");
 
-    printf("Input: %s\n", input);
-    if (output) printf("Output: %s\n", output);
-    if (verbose) printf("Verbose mode enabled\n");
+ printf("Input: %s\n", input);
+ if (output) printf("Output: %s\n", output);
+ if (verbose) printf("Verbose mode enabled\n");
 
-    argparse_result_free(result);
-    argparse_free(parser);
-    return 0;
+ argparse_result_free(result);
+ argparse_free(parser);
+ return 0;
 }
 ```
 
@@ -205,28 +204,28 @@ int main(int argc, const char **argv) {
 #include <iostream>
 
 int main(int argc, const char **argv) {
-    argparse_c::Parser parser("myapp", "A modern argument parser for C++");
+ argparse_c::Parser parser("myapp", "A modern argument parser for C++");
 
-    parser.add_option('v', "verbose", ARGPARSE_NARGS_0, ARGPARSE_TYPE_NONE, "Verbose output", "verbose");
-    parser.add_option('o', "output", ARGPARSE_NARGS_1, ARGPARSE_TYPE_STRING, "Output file", "output");
-    parser.add_positional(ARGPARSE_NARGS_1, ARGPARSE_TYPE_STRING, "Input file", "input");
+ parser.add_option('v', "verbose", ARGPARSE_NARGS_0, ARGPARSE_TYPE_NONE, "Verbose output", "verbose");
+ parser.add_option('o', "output", ARGPARSE_NARGS_1, ARGPARSE_TYPE_STRING, "Output file", "output");
+ parser.add_positional(ARGPARSE_NARGS_1, ARGPARSE_TYPE_STRING, "Input file", "input");
 
-    auto result = parser.parse(argc, argv);
+ auto result = parser.parse(argc, argv);
 
-    if (result.has_error()) {
-        std::cerr << "Error: " << result.error() << std::endl;
-        return 1;
-    }
+ if (result.has_error()) {
+ std::cerr << "Error: " << result.error() << std::endl;
+ return 1;
+ }
 
-    auto input = result.get_string("input");
-    auto output = result.get_string("output");
-    auto verbose = result.get_bool("verbose");
+ auto input = result.get_string("input");
+ auto output = result.get_string("output");
+ auto verbose = result.get_bool("verbose");
 
-    std::cout << "Input: " << input.value_or("") << std::endl;
-    if (output) std::cout << "Output: " << *output << std::endl;
-    if (verbose && *verbose) std::cout << "Verbose mode enabled" << std::endl;
+ std::cout << "Input: " << input.value_or("") << std::endl;
+ if (output) std::cout << "Output: " << *output << std::endl;
+ if (verbose && *verbose) std::cout << "Verbose mode enabled" << std::endl;
 
-    return 0;
+ return 0;
 }
 ```
 
@@ -327,3 +326,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 ## License
 
 MIT License - Copyright (c) 2026 Muhammad Fiaz - see [LICENSE](LICENSE) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
