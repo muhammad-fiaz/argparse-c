@@ -4,7 +4,6 @@ out/
 cmake-build-*/
 
 # IDE files
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -53,3 +52,5 @@ vcpkg_installed/
 # Temp / generated files
 bench_output.txt
 bench_error.txt
+config.bat
+node_modules
